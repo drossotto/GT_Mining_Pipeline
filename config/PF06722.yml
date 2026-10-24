@@ -1,0 +1,22 @@
+# Primary family: PF06722 glycosyltransferase domain.
+# Run with: snakemake --use-conda --cores 8 --configfile config/PF06722.yml
+
+family: "PF06722"
+
+# Use the deposited May 2025 ID-mapping outputs instead of re-querying UniProt/NCBI/EBI.
+use_deposited_id_mapping: true
+
+# Remove this line to derive the list from the ID-mapping outputs instead.
+assemblies_list: "resources/PF06722/genomes/assemblies_paper.txt"
+
+# antiSMASH 8.0 image with the PF06722 rule (workflow/antismash_rules/PF06722.txt),
+# and the antiSMASH reference data folder bound into it.
+antismash_image: "containers/antismash8_PF06722.sif"
+antismash_data: "antismash_data"
+
+# Curated dereplicated region list (770 regions, deposited).
+dereplicated_regions: "resources/PF06722/dereplication/curated_regions.txt"
+
+# MIBiG entries excluded from the reference distribution (BGC0002977: a 1,715-domain
+# record that dominates the size distribution).
+mibig_exclude: ["BGC0002977"]

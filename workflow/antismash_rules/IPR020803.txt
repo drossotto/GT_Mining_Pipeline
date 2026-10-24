@@ -1,0 +1,6 @@
+RULE PKS_MeTfrase_locus
+    CATEGORY other
+    DESCRIPTION A domain of polyketide synthase or generic MT (IPR020803)
+    CUTOFF 20
+    NEIGHBOURHOOD 20
+    CONDITIONS PKS_MT

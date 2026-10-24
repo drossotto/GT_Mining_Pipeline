@@ -1,0 +1,114 @@
+// GT Mining Pipeline — rule graph for the Supporting Information.
+// Render:  dot -Tpdf workflow_dag.dot -o workflow_dag.pdf
+//          dot -Tpng -Gdpi=300 workflow_dag.dot -o workflow_dag.png
+// Rule names match workflow/rules/*.smk. Grey boxes are deposited or external inputs.
+
+digraph gt_mining {
+    graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.25, ranksep=0.32,
+           compound=true, newrank=true, pad=0.2];
+    node  [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#4A4A4A",
+           fontname="Helvetica", fontsize=9, height=0.32, margin="0.10,0.04"];
+    edge  [color="#4A4A4A", arrowsize=0.6, penwidth=0.9, fontname="Helvetica"];
+
+    // Inputs (deposited or external)
+    node [fillcolor="#E8E8E8", color="#8A8A8A", style="filled"];
+    seeds      [label="Seed UniProt IDs\n(InterPro, n = 2,052)"];
+    asm_paper  [label="Assemblies analysed\n(deposited, n = 596)"];
+    as_image   [label="antiSMASH 8.0 image\n+ family custom rule"];
+    curated    [label="Dereplicated region list\n(deposited, n = 770)"];
+    mibig_src  [label="MIBiG 4.0\nGenBank archive"];
+
+    node [fillcolor="#FFFFFF", color="#4A4A4A", style="rounded,filled"];
+
+    subgraph cluster_1 {
+        label="1  Seed mapping"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        fetch_uniprot_idmapping; parse_uniprot_idmapping; extract_genbank_accessions;
+        fetch_ipg_records; fetch_uniprot_fastas;
+    }
+    subgraph cluster_2 {
+        label="2  Genome retrieval"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        map_uniprot_to_assemblies; list_assemblies; download_genomes; prepare_antismash_inputs;
+    }
+    subgraph cluster_3 {
+        label="3  BGC detection"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        antismash [label="antismash\n(one job per genome)"]; antismash_status_table;
+    }
+    subgraph cluster_4 {
+        label="4  Seed-containing regions"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        extract_region_translations; concatenate_region_translations; build_diamond_database;
+        search_seed_proteins; list_detected_regions;
+    }
+    subgraph cluster_5 {
+        label="5  Dereplication"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        apply_dereplicated_regions;
+    }
+    subgraph cluster_6 {
+        label="6  Feature vectors"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        build_bigslice_dataset; download_bigslice_models; vectorize_regions;
+        download_mibig; vectorize_mibig;
+    }
+
+    subgraph cluster_7 {
+        label="7  Embedding and prioritization (efe-bgc)"; labeljust=l; color="#B0B0B0"; style=rounded; fontsize=10;
+        efe_prepare_mibig; efe_train_mibig; efe_embeddings_mibig;
+        efe_prepare_family; efe_train_family; efe_embeddings;
+        efe_score_internal; efe_score_reference; efe_density; efe_project;
+        efe_hyperplane; efe_prioritize;
+    }
+    node [fillcolor="#E8E8E8", color="#8A8A8A", style="filled"];
+    tiers  [label="KnownClusterBlast tiers\n(deposited)"];
+    labels [label="RGI/CARD resistance labels\n(deposited)"];
+    node [fillcolor="#FFFFFF", color="#4A4A4A", style="rounded,filled"];
+
+    // Step 1
+    seeds -> fetch_uniprot_idmapping -> parse_uniprot_idmapping -> extract_genbank_accessions -> fetch_ipg_records;
+    seeds -> fetch_uniprot_fastas;
+
+    // Step 2
+    parse_uniprot_idmapping -> map_uniprot_to_assemblies;
+    fetch_ipg_records -> map_uniprot_to_assemblies;
+    seeds -> map_uniprot_to_assemblies [style=dotted];
+    map_uniprot_to_assemblies -> list_assemblies -> download_genomes;
+    asm_paper -> download_genomes [style=dashed, label=" paper", fontsize=8, fontcolor="#6A6A6A"];
+    download_genomes -> prepare_antismash_inputs;
+
+    // Step 3
+    prepare_antismash_inputs -> antismash;
+    as_image -> antismash;
+    antismash -> antismash_status_table;
+
+    // Step 4
+    antismash_status_table -> extract_region_translations -> concatenate_region_translations
+        -> build_diamond_database -> search_seed_proteins -> list_detected_regions;
+    fetch_uniprot_fastas -> search_seed_proteins;
+
+    // Step 5
+    list_detected_regions -> apply_dereplicated_regions;
+    curated -> apply_dereplicated_regions;
+
+    // Step 6
+    apply_dereplicated_regions -> build_bigslice_dataset;
+    antismash_status_table -> build_bigslice_dataset;
+    build_bigslice_dataset -> vectorize_regions;
+    download_bigslice_models -> vectorize_regions;
+    mibig_src -> download_mibig -> vectorize_mibig;
+    download_bigslice_models -> vectorize_mibig;
+
+    // Step 7
+    vectorize_mibig -> efe_prepare_mibig -> efe_train_mibig -> efe_embeddings_mibig;
+    vectorize_regions -> efe_prepare_family -> efe_train_family -> efe_embeddings;
+    efe_prepare_mibig -> efe_prepare_family [style=dotted];
+    efe_train_family -> efe_score_internal;
+    efe_train_mibig -> efe_score_reference;
+    efe_prepare_family -> efe_score_reference;
+    efe_score_reference -> efe_density;
+    efe_embeddings_mibig -> efe_density;
+    efe_score_reference -> efe_project;
+    efe_embeddings_mibig -> efe_project;
+    efe_embeddings -> efe_hyperplane;
+    labels -> efe_hyperplane;
+    efe_score_internal -> efe_prioritize;
+    efe_score_reference -> efe_prioritize;
+    efe_hyperplane -> efe_prioritize;
+    tiers -> efe_prioritize;
+}

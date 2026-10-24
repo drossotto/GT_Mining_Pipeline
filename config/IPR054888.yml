@@ -1,0 +1,17 @@
+# Replication family: Olefin beta-lactone synthetase.
+# Run with: snakemake --use-conda --cores 8 --configfile config/IPR054888.yml
+
+family: "IPR054888"
+
+# Use the deposited ID-mapping outputs instead of re-querying UniProt/NCBI/EBI.
+use_deposited_id_mapping: true
+
+assemblies_list: "resources/IPR054888/genomes/assemblies_paper.txt"
+
+# antiSMASH 8.0 image with the IPR054888 rule
+antismash_image: "containers/antismash8_IPR054888.sif"
+antismash_data: "antismash_data"
+
+dereplicated_regions: "resources/IPR054888/dereplication/curated_regions.txt"
+
+mibig_exclude: ["BGC0002977"]

@@ -1,0 +1,14 @@
+name: efe
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn=1.7.2
+  - pytorch=2.5.1
+  - typer
+  - pip
+  - pip:
+      - -e ../..

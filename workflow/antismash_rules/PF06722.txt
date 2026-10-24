@@ -1,0 +1,6 @@
+RULE glycosylated
+    CATEGORY saccharide
+    DESCRIPTION Many secondary metabolites are glycosylated
+    CUTOFF 5
+    NEIGHBOURHOOD 10
+    CONDITIONS EryCIII-like_C or DUF1205 or MGT

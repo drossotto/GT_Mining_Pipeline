@@ -1,0 +1,17 @@
+# Replication family: Polyketide synthase-like methyltransferase.
+# Run with: snakemake --use-conda --cores 8 --configfile config/IPR020803.yml
+
+family: "IPR020803"
+
+# Use the deposited ID-mapping outputs instead of re-querying UniProt/NCBI/EBI.
+use_deposited_id_mapping: true
+
+assemblies_list: "resources/IPR020803/genomes/assemblies_paper.txt"
+
+# antiSMASH 8.0 image with the IPR020803 rule
+antismash_image: "containers/antismash8_IPR020803.sif"
+antismash_data: "antismash_data"
+
+dereplicated_regions: "resources/IPR020803/dereplication/curated_regions.txt"
+
+mibig_exclude: ["BGC0002977"]

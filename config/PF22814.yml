@@ -1,0 +1,16 @@
+# Replication family: Carrier-protein-independent halogenase (WelO5).
+# Run with: snakemake --use-conda --cores 8 --configfile config/PF22814.yml
+
+family: "PF22814"
+
+use_deposited_id_mapping: true
+
+assemblies_list: "resources/PF22814/genomes/assemblies_paper.txt"
+
+# antiSMASH 8.0 image with the PF22814 rule
+antismash_image: "containers/antismash8_PF22814.sif"
+antismash_data: "antismash_data"
+
+dereplicated_regions: "resources/PF22814/dereplication/curated_regions.txt"
+
+mibig_exclude: ["BGC0002977"]

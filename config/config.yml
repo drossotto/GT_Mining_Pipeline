@@ -1,0 +1,4 @@
+# Shared settings. Required by NCBI E-utilities; use your own address.
+email: "drossotto@crimson.ua.edu"
+# Optional: an NCBI API key raises the E-utilities rate limit.
+ncbi_api_key: ""

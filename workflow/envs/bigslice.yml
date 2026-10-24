@@ -1,0 +1,15 @@
+name: bigslice
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10.17
+  - hmmer=3.3.1
+  - pyhmmer=0.10.7
+  - biopython=1.83
+  - pandas=2.2.3
+  - numpy=2.2.6
+  - scikit-learn=1.6.1
+  - pip
+  - pip:
+      - bigslice==2.0.* 

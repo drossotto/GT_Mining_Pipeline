@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "TBD"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: TBD
+    given-names: TBD
+preferred-citation:
+  type: TBD
+  title: TBD
+  authors:
+    - family-names: TBD
+      given-names: TBD
+  journal: TBD
+  year: 2026
+  notes: "In preparation; full author list and DOI to be added."

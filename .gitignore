@@ -1,0 +1,27 @@
+resources/*
+!resources/README.md
+results/
+logs/
+.snakemake/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+containers/*.sif
+*.egg-info/
+antismash_data/**/*.h3[fimp]
+
+scratch/
+docs/methods_notes.md
+*:Zone.Identifier
+.vscode/
+
+# small deposited lists the configs point to: keep in git
+!resources/PF06722/
+resources/PF06722/*
+!resources/PF06722/genomes/
+resources/PF06722/genomes/*
+!resources/PF06722/genomes/assemblies_paper.txt
+!resources/PF06722/dereplication/
+resources/PF06722/dereplication/*
+!resources/PF06722/dereplication/curated_regions.txt
+!resources/PF06722/dereplication/training_regions.txt

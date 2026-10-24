@@ -1,0 +1,8 @@
+name: id_mapping
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - curl
+  - jq
+  - entrez-direct

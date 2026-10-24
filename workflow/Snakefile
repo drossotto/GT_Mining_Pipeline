@@ -1,0 +1,43 @@
+# GT Mining Pipeline
+#
+# Run from the repository root, naming the family to process:
+#   snakemake --use-conda --cores 8 --configfile config/PF06722.yml
+# antiSMASH runs need Apptainer on the PATH.
+#
+# config/config.yml holds shared settings; the family file passed with
+# --configfile is merged on top of it.
+
+configfile: "config/config.yml"
+
+if "family" not in config:
+    raise ValueError(
+        "No family set. Pass one with --configfile config/<FAMILY>.yml "
+        "(e.g. config/PF06722.yml)."
+    )
+
+FAMILY = config["family"]
+
+
+include: "rules/id_mapping.smk"        # 1. UniProt -> GenBank CDS -> IPG; seed FASTAs
+include: "rules/ncbi_download.smk"     # 2. one assembly per UniProt ID; datasets download
+include: "rules/antismash.smk"         # 3. antiSMASH 8.0 per genome, family image
+include: "rules/detection.smk"         # 4. DIAMOND: regions containing a seed protein
+include: "rules/dereplication.smk"     # 5. dereplication: GenBank/RefSeq pairs, versions, identical sequence
+include: "rules/bigslice.smk"          # 6. BiG-SLiCE feature vectors
+include: "rules/mibig.smk"             #    MIBiG 4.0 reference vectors
+include: "rules/efe.smk"               # 7. EFE models, novelty, density, hyperplane, prioritization
+
+
+rule all:
+    default_target: True
+    input:
+        f"resources/{FAMILY}/id_mapping/{FAMILY}_ipg.tsv",
+        f"resources/{FAMILY}/sequences/seed_uniprots.faa",
+        f"resources/{FAMILY}/antismash_status.tsv",
+        f"resources/{FAMILY}/detection/detected_regions.txt",
+        f"resources/{FAMILY}/dereplication/regions.txt",
+        f"resources/{FAMILY}/bigslice/{FAMILY}_bigslice_features.tsv",
+        "resources/mibig/mibig_bigslice_features.tsv",
+        f"resources/{FAMILY}/efe/prioritization.tsv",
+        f"resources/{FAMILY}/efe/density_vs_mibig.tsv",
+        f"resources/{FAMILY}/efe/projection_on_mibig.tsv",

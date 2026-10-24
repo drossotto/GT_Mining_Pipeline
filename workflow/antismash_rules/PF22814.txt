@@ -1,0 +1,6 @@
+RULE carrier_independent_halogenase
+    CATEGORY other
+    DESCRIPTION A domain of Carrier-protein-independent Halogenases
+    CUTOFF 20
+    NEIGHBOURHOOD 20
+    CONDITIONS WelO5

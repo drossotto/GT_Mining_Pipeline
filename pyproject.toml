@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efe-bgc"
+version = "1.0.0"
+description = "Categorical exponential-family embeddings for biosynthetic gene cluster novelty scoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Davide Rossotto" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.5",
+    "torch>=2.2",
+    "typer>=0.12",
+]
+
+[project.scripts]
+efe-bgc = "efe_bgc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

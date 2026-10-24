@@ -1,0 +1,3 @@
+The data folder of antiSMASH 8.0's NRPS/PKS module (antismash/modules/nrps_pks/data), as used for every run in the paper. workflow/scripts/run_antismash.sh mounts this folder over the module's data folder inside the container, because the image itself is read-only and antiSMASH writes HMM index files here on first use.
+
+These files are part of antiSMASH and are redistributed under its licence, the GNU Affero General Public License v3.0 (https://github.com/antismash/antismash). Blin K. et al. (2025) antiSMASH 8.0. Nucleic Acids Research 53, W32–W38.

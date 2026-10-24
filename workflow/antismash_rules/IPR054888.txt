@@ -1,0 +1,6 @@
+RULE b_lactone_synthetase
+    CATEGORY other
+    DESCRIPTION BLSs catalyze formation of B-lactone rings in metabolites.
+    CUTOFF 20
+    NEIGHBOURHOOD 20
+    CONDITIONS OlefBLtnSynXan

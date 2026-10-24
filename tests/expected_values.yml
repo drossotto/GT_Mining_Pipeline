@@ -1,0 +1,20 @@
+# Numbers reported in the paper that a full reproduction should recover.
+PF06722:
+  seed_uniprot_ids: 2052
+  assemblies_requested: 935
+  assemblies_analysed: 596
+  regions_after_dereplication: 770
+  knownclusterblast_tiers: {High: 117, Medium: 112, Low: 225, None: 316}
+  prioritization_funnel: [770, 541, 165, 68, 9]
+  arg_labels: {positive: 217, negative: 553}
+  arg_hyperplane: {roc_auc: 0.688, average_precision: 0.434}
+mibig:
+  bgcs: 2624
+  bgcs_with_defined_score: 2595
+  raw_score_range: [-6.49, 2.43]
+  raw_score_median: -3.19
+  density_vs_novelty_spearman: {dim64: -0.223, dim2: -0.106}
+replicates:
+  IPR054888: 344
+  PF22814: 382
+  IPR020803: 1836
