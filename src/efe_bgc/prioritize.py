@@ -4,7 +4,6 @@ Each score is converted to a percentile rank over the full dataset (all tiers, a
 rank for ties, 0-100), so the cutoffs are fixed before any filtering. Candidates are then
 filtered in sequence: KnownClusterBlast tier Low or None (missing = None), internal
 novelty rank >= 67, MIBiG-referenced novelty rank >= 75, resistance hyperplane rank >= 75.
-For PF06722 the paper reports 770 -> 541 -> 165 -> 68 -> 9.
 """
 
 import pandas as pd

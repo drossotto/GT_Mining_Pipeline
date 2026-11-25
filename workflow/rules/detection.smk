@@ -3,8 +3,7 @@
 # Keep the antiSMASH regions that contain a seed (PF06722) protein.
 # All CDS translations from the region GenBank files form a DIAMOND database; the seed
 # proteins are searched against it (>= 90% identity, >= 90% query and subject cover,
-# top hit only), and every region with a hit is retained (Methods). For PF06722 this
-# gives the 850 regions that enter dereplication.
+# top hit only), and every region with a hit is retained (Methods).
 
 DET = f"resources/{FAMILY}/detection"
 DET_LOGS = f"logs/{FAMILY}/detection"

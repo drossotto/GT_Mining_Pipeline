@@ -14,6 +14,10 @@ Internal mode: the reference is the dataset itself, scored with its own trained 
 Reference mode: query BGCs are scored under the frozen MIBiG model with inferred context
 vectors (Adam, 300 steps, lr 1e-2, from zero), against MIBiG's baseline and size bins.
 
+Embedding-space analyses (local density, 2-D projection) instead use context vectors
+inferred jointly for all query BGCs of a family under the frozen MIBiG embeddings
+(infer_contexts_joint: AdamW, lr 1e-2, weight decay 1e-5, 2,000 iterations, initialised
+from 0.01 * N(0, I), seed 42).
 """
 
 import numpy as np
@@ -82,6 +86,36 @@ def score_inferred_contexts(model, obs: pd.DataFrame, n_steps: int = 300,
         ctx[int(bgc_idx)] = c
     contexts = pd.DataFrame.from_dict(ctx, orient="index").sort_index()
     return pd.DataFrame(rows), contexts
+
+
+def infer_contexts_joint(model, obs: pd.DataFrame, n_steps: int = 2000, lr: float = 1e-2,
+                         weight_decay: float = 1e-5, init_scale: float = 0.01,
+                         seed: int = 42, device: str = "cpu") -> pd.DataFrame:
+    """Infer context vectors for all query BGCs at once under frozen domain embeddings.
+
+    All BGCs' context vectors are optimised together with AdamW, minimising the mean
+    negative log-likelihood over every observed (BGC, domain) pair. Used for local
+    density and the 2-D projection; novelty scores use score_inferred_contexts.
+    Returns a DataFrame of context vectors indexed by bgc_idx (BGCs with at least one
+    observed domain only).
+    """
+    torch.manual_seed(seed)
+    E = model.domain_state_tensor().detach().float().to(device)
+    bgc_ids = np.sort(obs["bgc_idx"].unique())
+    row_of = {b: r for r, b in enumerate(bgc_ids)}
+    rows = torch.tensor(obs["bgc_idx"].map(row_of).to_numpy(), dtype=torch.long,
+                        device=device)
+    d = torch.tensor(obs["domain_idx"].to_numpy(), dtype=torch.long, device=device)
+    t = torch.tensor(obs["class_idx"].to_numpy(), dtype=torch.long, device=device)
+    C = (init_scale * torch.randn(len(bgc_ids), E.shape[2], device=device)).requires_grad_()
+    opt = torch.optim.AdamW([C], lr=lr, weight_decay=weight_decay)
+    eta = E[d]
+    for _ in range(n_steps):
+        opt.zero_grad()
+        loss = F.cross_entropy(torch.einsum("nd,nkd->nk", C[rows], eta), t)
+        loss.backward()
+        opt.step()
+    return pd.DataFrame(C.detach().cpu().numpy(), index=bgc_ids)
 
 
 def marginal_table(long_df: pd.DataFrame, n_domains: int, smoothing: float = 1.0):

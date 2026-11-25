@@ -35,5 +35,5 @@ def log_knn_density(X: np.ndarray, k: int = 25, metric: str = "cosine",
 
 
 def pca_2d(X: np.ndarray, seed: int = 42) -> np.ndarray:
-    """2-D PCA of the L2-normalised vectors (the paper's 2-D density comparison)."""
+    """2-D PCA of the L2-normalised vectors, for the 2-D density comparison."""
     return PCA(n_components=2, random_state=seed).fit_transform(l2_normalize(X))

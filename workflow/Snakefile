@@ -38,6 +38,9 @@ rule all:
         f"resources/{FAMILY}/dereplication/regions.txt",
         f"resources/{FAMILY}/bigslice/{FAMILY}_bigslice_features.tsv",
         "resources/mibig/mibig_bigslice_features.tsv",
-        f"resources/{FAMILY}/efe/prioritization.tsv",
+        f"resources/{FAMILY}/efe/internal_novelty.tsv",
+        f"resources/{FAMILY}/efe/mibig_novelty.tsv",
         f"resources/{FAMILY}/efe/density_vs_mibig.tsv",
         f"resources/{FAMILY}/efe/projection_on_mibig.tsv",
+        # resistance hyperplane and prioritization: families with arg_labels and tiers
+        [f"resources/{FAMILY}/efe/prioritization.tsv"] if PRIORITIZE else [],

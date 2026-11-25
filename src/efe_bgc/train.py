@@ -1,6 +1,6 @@
 """Train the EFE model by maximum likelihood (mean categorical cross-entropy).
 
-Paper settings: 64 dimensions, Adam, learning rate 1e-3, batch size 1024, 30 epochs,
+Defaults: 64 dimensions, Adam, learning rate 1e-3, batch size 1024, 30 epochs,
 seed 42, keeping the epoch with the highest reconstruction accuracy.
 """
 

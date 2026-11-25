@@ -25,3 +25,7 @@ resources/PF06722/genomes/*
 resources/PF06722/dereplication/*
 !resources/PF06722/dereplication/curated_regions.txt
 !resources/PF06722/dereplication/training_regions.txt
+!resources/PF06722/labels/
+
+# data release assembled for the archive deposit
+data_release/

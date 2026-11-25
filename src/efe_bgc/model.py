@@ -4,8 +4,8 @@ Each BGC i has a context vector c_i; each domain j has four state-specific vecto
 eta_{j,k}, one per BiG-SLiCE annotation state (0, 85, 170, 255). The logit for state k
 is <c_i, eta_{j,k}>, and a softmax over the four logits gives P(x_ij = k).
 
-Parameter names (context_embeddings, domain_embeddings.<state>) match the checkpoints
-used for the paper, so those .pt files load directly.
+Parameter names (context_embeddings, domain_embeddings.<state>) match the deposited
+model checkpoints, so those .pt files load directly.
 """
 
 import torch

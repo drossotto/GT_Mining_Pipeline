@@ -3,7 +3,6 @@
 # Remove copies of the same cluster deposited under several NCBI records
 # (scripts/dereplicate_regions.py): GenBank/RefSeq pairs (keep GenBank), older sequence
 # versions (keep latest), and regions with identical sequence under unrelated accessions.
-# For PF06722 the paper reports 850 -> 770 (Methods; Methods S3).
 #
 # config keys used here: family, dereplicated_regions (optional)
 

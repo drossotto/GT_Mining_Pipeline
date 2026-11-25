@@ -17,6 +17,17 @@ antismash_data: "antismash_data"
 # Curated dereplicated region list (770 regions, deposited).
 dereplicated_regions: "resources/PF06722/dereplication/curated_regions.txt"
 
+# Regions the PF06722-internal EFE model is trained and scored on (844 regions: the set
+# left after the manual removal of six RefSeq duplicates; Methods, internal novelty).
+# Other families train on their dereplicated set.
+training_regions: "resources/PF06722/dereplication/training_regions.txt"
+
+# Per-region inputs for the resistance hyperplane and prioritization (deposited):
+# RGI 6.0.3 / CARD 3.3.0 labels (hit with >= 50% identity and >= 70 bits inside the
+# region = 1) and antiSMASH KnownClusterBlast confidence tiers (High, Medium, Low, None).
+arg_labels: "resources/PF06722/labels/arg_labels.tsv"
+tiers: "resources/PF06722/labels/tiers.tsv"
+
 # MIBiG entries excluded from the reference distribution (BGC0002977: a 1,715-domain
 # record that dominates the size distribution).
 mibig_exclude: ["BGC0002977"]

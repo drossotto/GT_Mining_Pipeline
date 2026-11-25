@@ -21,7 +21,7 @@ def read_matrix(path) -> pd.DataFrame:
     bad = set(pd.unique(df.values.ravel())) - set(STATE_VALUES)
     if bad:
         raise ValueError(f"{path}: values other than {STATE_VALUES}: {sorted(bad)[:10]}")
-    return df.astype(int)
+    return df.astype(int).copy()
 
 
 def to_long(matrix: pd.DataFrame, domain_to_idx: dict | None = None):
@@ -54,7 +54,7 @@ def region_key(bgc_id: str) -> str:
 
     BiG-SLiCE names each BGC by its GenBank file path plus a contig-edge flag, e.g.
     'resources/PF06722/bigslice/dataset/CP003788.1/CP003788.1.region009.gbk:1'. Model
-    indices keep those full names (so their sorted order matches the paper's models);
+    indices keep those full names (so their sorted order matches the deposited models);
     tables supplied from outside (labels, tiers) are joined on the short form,
     'CP003788.1.region009' or 'BGC0000001'.
     """

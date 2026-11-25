@@ -1,7 +1,7 @@
 """Two-dimensional autoencoder projection of 64-D context vectors (figures only).
 
-Encoder 64 -> 32 -> 2 with ReLU, mirrored decoder; Adam (lr 5e-4, weight decay 1e-4),
-mean-squared reconstruction error, 100 full-batch epochs, seed 84. The encoder fitted on
+Encoder 64 -> 32 -> 2 with ReLU, mirrored decoder; Adam (lr 1e-3), mean-squared
+reconstruction error, 100 full-batch epochs, seed 84. The encoder fitted on
 MIBiG is reused to place query BGCs on the MIBiG map. Novelty and density are always
 computed in the full 64-D space, never on this projection.
 """
@@ -21,8 +21,8 @@ class Autoencoder2D(nn.Module):
         return self.decoder(self.encoder(x))
 
 
-def fit_autoencoder(X: np.ndarray, epochs: int = 100, lr: float = 5e-4,
-                    weight_decay: float = 1e-4, seed: int = 84) -> Autoencoder2D:
+def fit_autoencoder(X: np.ndarray, epochs: int = 100, lr: float = 1e-3,
+                    weight_decay: float = 0.0, seed: int = 84) -> Autoencoder2D:
     torch.manual_seed(seed)
     x = torch.tensor(np.asarray(X), dtype=torch.float32)
     auto = Autoencoder2D(x.shape[1])
