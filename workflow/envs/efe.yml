@@ -3,12 +3,12 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - numpy
-  - pandas
-  - scipy
+  - numpy=2.5.5
+  - pandas=2.2.3
+  - scipy=1.18.1
   - scikit-learn=1.7.2
   - pytorch=2.5.1
-  - typer
+  - typer=0.29.3
   - pip
   - pip:
       - -e ../..
