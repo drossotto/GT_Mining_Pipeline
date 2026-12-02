@@ -1,5 +1,7 @@
 # GT Mining Pipeline and efe-bgc
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24469808.svg)](https://doi.org/10.5281/zenodo.24469808)
+
 Code for *Prioritization of Biosynthetic Gene Clusters using Exponential Family
 Embeddings*: a Snakemake workflow that assembles a BGC dataset from a seed protein
 family, and the `efe_bgc` Python package that embeds, scores and prioritizes the BGCs.
@@ -44,6 +46,21 @@ From the repository root, after setting `email` in `config/config.yml`:
  
 antiSMASH requires Apptainer and the family image in `containers/`.
  
+## Data and models
+
+The BiG-SLiCE feature matrix for the 770 non-redundant PF06722 regions, the trained
+categorical EFE model with its vocabulary indices and configuration, the training and
+curated region lists, the ARG and tier label tables, the prioritization results and
+funnel counts, and the ARG hyperplane cross-validation metrics are archived on Zenodo
+under CC BY 4.0.
+
+- Version used in the manuscript, v1.0.0 — <https://doi.org/10.5281/zenodo.24469809>
+- All versions, always resolving to the latest — <https://doi.org/10.5281/zenodo.24469808>
+
+Unpack `PF06722_v1.0.0.tar.gz` into `resources/PF06722/` to reproduce the analysis
+steps from step 6 onward without rerunning genome download and antiSMASH. The deposit
+carries `SHA256SUMS.txt` for verification.
+
 ## License
  
 MIT. See `LICENSE`; citation details in `CITATION.cff`.

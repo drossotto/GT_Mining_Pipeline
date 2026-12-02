@@ -23,6 +23,28 @@ authors:
   - family-names: Higgins
     given-names: Melanie A.
     affiliation: "Department of Biological Sciences, The University of Alabama, Tuscaloosa, AL, USA"
+references:
+  - type: data
+    title: "Data and models for: Prioritization of Biosynthetic Gene Clusters using Exponential Family Embeddings"
+    version: 1.0.0
+    year: 2026
+    doi: 10.5281/zenodo.24469809
+    publisher:
+      name: Zenodo
+    license: CC-BY-4.0
+    authors:
+      - family-names: Rossotto
+        given-names: Davide
+      - family-names: Doering
+        given-names: Drew
+      - family-names: Han
+        given-names: Paul
+      - family-names: Akintubosun
+        given-names: Michael
+      - family-names: Miller
+        given-names: Janique
+      - family-names: Higgins
+        given-names: Melanie A.
 preferred-citation:
   type: article
   title: "Prioritization of Biosynthetic Gene Clusters using Exponential Family Embeddings"
